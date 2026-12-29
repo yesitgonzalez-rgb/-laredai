@@ -120,7 +120,7 @@ export default function TiendasOnline() {
               />
             </div>
             <figcaption className="mt-3 text-sm text-niebla">
-              Pantallas reales de Tu Tienda de la Salud, desarrollada por RED AI.
+              Pantallas reales de Tu Tienda de la Salud, proyecto propio de RED AI.
             </figcaption>
           </figure>
         }

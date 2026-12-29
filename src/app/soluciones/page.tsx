@@ -139,7 +139,7 @@ const BLOQUES: Bloque[] = [
           className="h-auto w-full rounded-xl"
         />
         <figcaption className="mt-4 text-sm text-niebla">
-          Pantalla real de Tu Tienda de la Salud, desarrollada por RED AI. Recibe pedidos por
+          Pantalla real de Tu Tienda de la Salud, proyecto propio de RED AI. Recibe pedidos por
           WhatsApp; no tiene pagos en línea.
         </figcaption>
       </figure>

@@ -113,13 +113,3 @@ export const LEGALES: Enlace[] = [
   { texto: "Privacidad", href: "/privacidad" },
   { texto: "Términos de uso", href: "/terminos" },
 ];
-
-/* Páginas aprobadas que se construyen en la etapa D. Al crear la página
-   real, se quita su entrada de aquí. */
-export const PAGINAS_PENDIENTES: Record<string, string> = {
-  proyectos: "Proyectos y portafolio",
-  nosotros: "Nosotros",
-  contacto: "Contacto",
-  privacidad: "Política de privacidad",
-  terminos: "Términos de uso",
-};

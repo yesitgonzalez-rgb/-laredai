@@ -186,7 +186,7 @@ export default function Inicio() {
       >
         <div>
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-niebla">
-            Proyecto de comercio digital
+            Proyecto propio de comercio digital
             <EtiquetaEstado estado="Publicado" oscuro />
           </p>
           <h2 className="titular titular-lg mt-4">Tu Tienda de la Salud</h2>
@@ -203,8 +203,8 @@ export default function Inicio() {
             <Boton href="https://www.tutiendadelasalud.com.co" variante="contorno">
               Visitar la tienda
             </Boton>
-            <EnlaceFlecha href="/proyectos" oscuro>
-              Ver más proyectos
+            <EnlaceFlecha href="/proyectos/tu-tienda-de-la-salud" oscuro>
+              Ver la ficha del proyecto
             </EnlaceFlecha>
           </div>
         </div>

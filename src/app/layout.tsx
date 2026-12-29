@@ -40,7 +40,6 @@ const DATOS_EMPRESA = {
   slogan: SITE.lema,
   description: SITE.descripcion,
   telephone: "+573203358826",
-  email: "yesitgonzalez@gmail.com",
   founder: { "@type": "Person", name: "Yesit González Pedraza" },
   address: {
     "@type": "PostalAddress",

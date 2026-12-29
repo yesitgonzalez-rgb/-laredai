@@ -128,7 +128,7 @@ export function Encabezado() {
                     href={entrada.href}
                     onClick={cerrar}
                     aria-current={entrada.href === ruta ? "page" : undefined}
-                    className={enlaceBarra(entrada.href === ruta)}
+                    className={enlaceBarra(ruta.startsWith(entrada.href))}
                   >
                     {entrada.texto}
                   </Link>
@@ -175,7 +175,7 @@ export function Encabezado() {
                         onClick={cerrar}
                         aria-current={h.href === ruta ? "page" : undefined}
                         className={`flex min-h-12 items-center text-lg font-semibold ${
-                          h.href === ruta ? "text-cian" : ""
+                          h.href === ruta || (h.href === "/proyectos" && ruta.startsWith("/proyectos/")) ? "text-cian" : ""
                         }`}
                       >
                         {h.texto}
