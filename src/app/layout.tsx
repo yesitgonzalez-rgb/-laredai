@@ -92,7 +92,6 @@ export default function RootLayout({
               areaServed: ["Bogotá", "Colombia", "Latinoamérica"],
               sameAs: [
                 "https://www.facebook.com/profile.php?id=61586467695359",
-                "https://www.instagram.com/accounts/onetap/",
               ],
               hasOfferCatalog: {
                 "@type": "OfferCatalog",
