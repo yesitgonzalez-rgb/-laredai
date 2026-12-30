@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { DocumentoLegal, type Apartado } from "@/components/legal/DocumentoLegal";
-import { SITE } from "@/lib/site";
+import { SITE, VIGENCIA } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Política de privacidad",
@@ -12,13 +12,17 @@ const APARTADOS: Apartado[] = [
     id: "responsable",
     titulo: "Responsable de los datos",
     contenido: (
-      <ul>
-        <li>Nombre comercial: {SITE.nombre}.</li>
-        <li>Fundador: {SITE.fundador}.</li>
-        <li>Ciudad: {SITE.ciudad}.</li>
-        <li>Correo para solicitudes sobre datos personales: {SITE.correo}.</li>
-        <li>WhatsApp: {SITE.telefono}.</li>
-      </ul>
+      <>
+        <p>
+          El responsable del tratamiento es {SITE.fundador}, persona natural, que opera
+          comercialmente bajo el nombre {SITE.nombre}.
+        </p>
+        <ul>
+          <li>Domicilio: {SITE.domicilio}.</li>
+          <li>Correo para solicitudes sobre datos personales: {SITE.correo}.</li>
+          <li>WhatsApp: {SITE.telefono}.</li>
+        </ul>
+      </>
     ),
   },
   {
@@ -29,7 +33,8 @@ const APARTADOS: Apartado[] = [
         <li>
           <strong>Formulario de contacto.</strong> Nombre, necesidad, descripción y, si los escribes,
           empresa, sitio web y plazo. El sitio no guarda estas respuestas: prepara un mensaje que tú
-          envías por WhatsApp.
+          envías por WhatsApp. El mensaje incluye tu autorización, la fecha y hora que marca tu
+          equipo al darla y la versión de esta política.
         </li>
         <li>
           <strong>WhatsApp.</strong> Tu número, tu nombre de perfil y lo que nos escribas.
@@ -61,6 +66,29 @@ const APARTADOS: Apartado[] = [
         <p>
           Si queremos usar tus datos para algo distinto, como envíos comerciales, te pediremos
           autorización antes.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "autorizacion",
+    titulo: "Autorización y constancia",
+    contenido: (
+      <>
+        <p>
+          En el formulario de contacto debes marcar una casilla para autorizar el tratamiento de tus
+          datos. Esa autorización sirve para atender tu solicitud y no incluye publicidad. Queda
+          escrita en el mensaje de WhatsApp que preparas, con estas limitaciones:
+        </p>
+        <ul>
+          <li>El sitio no guarda una copia. Solo la recibimos si envías el mensaje.</li>
+          <li>Puedes cambiar o borrar ese texto antes de enviarlo.</li>
+          <li>La fecha y la hora salen del reloj de tu equipo. El sitio no las verifica.</li>
+          <li>Solo podemos consultarla mientras se conserve la conversación de WhatsApp.</li>
+        </ul>
+        <p>
+          Esta casilla y su constancia existen solo en el formulario de contacto. Los botones que
+          abren WhatsApp directamente y el chat del sitio no las incluyen.
         </p>
       </>
     ),
@@ -118,12 +146,19 @@ const APARTADOS: Apartado[] = [
     contenido: (
       <>
         <p>
-          Hoy no garantizamos un plazo automático de eliminación para los mensajes, los contactos,
-          los casos ni los resúmenes del chat. Tampoco para las conversaciones de WhatsApp.
+          Las bases de datos estarán vigentes mientras los datos sean necesarios para las finalidades
+          de esta política, o mientras una obligación legal o contractual exija conservarlos. Cuando
+          ninguna de esas razones aplique, corresponde eliminarlos.
         </p>
         <p>
-          Puedes pedirnos que eliminemos tus datos en cualquier momento. Los proveedores pueden
-          conservar registros según sus propias políticas.
+          Ese es un criterio, no un plazo fijo ni un borrado automático. Hoy no garantizamos un plazo automático de eliminación para los mensajes, los contactos,
+          los casos, los resúmenes ni los demás datos que registra el chat. Tampoco para las
+          conversaciones de WhatsApp.
+        </p>
+        <p>
+          El chat no tiene una opción para que borres tus datos directamente. Puedes pedirlo como se
+          explica en «Tus derechos». Los proveedores pueden conservar registros según sus propias
+          políticas.
         </p>
       </>
     ),
@@ -136,7 +171,10 @@ const APARTADOS: Apartado[] = [
         <p>Puedes:</p>
         <ul>
           <li>Conocer, actualizar y corregir tus datos.</li>
-          <li>Pedir prueba de la autorización que diste.</li>
+          <li>
+            Pedir prueba de la autorización que diste. La del formulario tiene los límites explicados
+            en «Autorización y constancia».
+          </li>
           <li>Saber qué uso se les ha dado.</li>
           <li>Pedir que se eliminen o retirar la autorización, cuando corresponda.</li>
           <li>Presentar una queja ante la Superintendencia de Industria y Comercio.</li>
@@ -162,7 +200,7 @@ const APARTADOS: Apartado[] = [
           conversación. Puedes borrarlo al eliminar los datos del sitio en el navegador.
         </p>
         <p>
-          Si eso cambia, actualizaremos este apartado antes de activarlo.
+          Si activamos analítica o publicidad, actualizaremos este apartado antes.
         </p>
       </>
     ),
@@ -173,8 +211,8 @@ const APARTADOS: Apartado[] = [
     contenido: (
       <>
         <p>
-          No pedimos información de salud, claves, documentos de identidad ni datos bancarios por el
-          formulario o el chat. Por favor, no los envíes.
+          Para usar el formulario o el chat no necesitas compartir información de salud, claves,
+          documentos de identidad ni datos bancarios. Por favor, no los envíes.
         </p>
         <p>
           El sitio y el chat están dirigidos a empresas y personas adultas. Si eres menor de edad, no
@@ -187,9 +225,13 @@ const APARTADOS: Apartado[] = [
     id: "vigencia",
     titulo: "Cambios y vigencia",
     contenido: (
-      <p>
-        Los cambios se publican en esta página con su fecha de actualización.
-      </p>
+      <>
+        <p>
+          Esta política entra en vigencia el día de su publicación en www.laredai.agency. Esa fecha
+          aparece al inicio del documento.
+        </p>
+        <p>Los cambios se publican en esta página con la fecha en que empiezan a regir.</p>
+      </>
     ),
   },
 ];
@@ -200,6 +242,7 @@ export default function Privacidad() {
       titulo="Política de privacidad"
       texto="Qué datos recibe RED AI a través de este sitio, para qué se usan y quiénes participan."
       apartados={APARTADOS}
+      vigencia={VIGENCIA.privacidad}
     />
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type FormEvent } from "react";
-import { enlaceWhatsApp } from "@/lib/site";
+import { enlaceWhatsApp, VIGENCIA } from "@/lib/site";
 
 const NECESIDADES = [
   "Sitio web o portal",
@@ -27,7 +27,19 @@ const OBLIGATORIOS: [Campo, string][] = [
   ["descripcion", "Cuéntanos en una o dos frases qué necesitas."],
 ];
 
-function redactar(d: Datos) {
+const VERSION = VIGENCIA.privacidad
+  ? `versión vigente desde el ${VIGENCIA.privacidad}`
+  : "versión en revisión, sin publicar";
+
+const FECHA = new Intl.DateTimeFormat("es-CO", {
+  dateStyle: "long",
+  timeStyle: "medium",
+  hourCycle: "h23",
+  timeZone: "America/Bogota",
+});
+
+/* `aceptada` es el momento en que la persona marcó la casilla. */
+function redactar(d: Datos, aceptada: Date) {
   const linea = (nombre: string, valor: string) => (valor.trim() ? `${nombre}: ${valor.trim()}` : "");
   return [
     `Hola, RED AI. Soy ${d.nombre.trim()} y quiero solicitar una orientación gratuita.`,
@@ -37,21 +49,26 @@ function redactar(d: Datos) {
     linea("Empresa", d.empresa),
     linea("Sitio actual", d.sitio),
     linea("Plazo", d.plazo),
+    "",
+    `Autorizo el tratamiento de mis datos conforme a la política de privacidad de RED AI, ${VERSION}. Aceptado en el formulario: ${FECHA.format(aceptada)} (hora de Colombia).`,
   ]
-    .filter((l, i) => l || i === 1)
+    .filter((l, i) => l || i === 1 || i === 7)
     .join("\n");
 }
 
 const CONTROL =
   "mt-2 block min-h-12 w-full rounded-md border bg-white px-4 py-3 text-base text-tinta";
 
-/* Prepara un mensaje de WhatsApp. No envía ni guarda datos en el sitio. Los
+/* Prepara un mensaje de WhatsApp. No envía ni guarda datos en el sitio: la
+   autorización de datos queda escrita en el mismo mensaje. Los
    campos no llevan `name` para que nunca terminen en la dirección de la página. */
 export function FormularioWhatsApp() {
   const base = useId();
   const formulario = useRef<HTMLFormElement>(null);
   const [datos, setDatos] = useState<Datos>(VACIO);
   const [errores, setErrores] = useState<Partial<Datos>>({});
+  const [aceptada, setAceptada] = useState<Date | null>(null);
+  const [faltaAceptar, setFaltaAceptar] = useState(false);
   const [enlace, setEnlace] = useState("");
 
   function cambiar(campo: Campo, valor: string) {
@@ -64,11 +81,13 @@ export function FormularioWhatsApp() {
     evento.preventDefault();
     const faltan = OBLIGATORIOS.filter(([campo]) => !datos[campo].trim());
     setErrores(Object.fromEntries(faltan));
-    if (faltan.length) {
-      formulario.current?.querySelector<HTMLElement>(`[data-campo="${faltan[0][0]}"]`)?.focus();
+    setFaltaAceptar(!aceptada);
+    if (faltan.length || !aceptada) {
+      const primero = faltan[0]?.[0] ?? "autorizacion";
+      formulario.current?.querySelector<HTMLElement>(`[data-campo="${primero}"]`)?.focus();
       return;
     }
-    const destino = enlaceWhatsApp(redactar(datos));
+    const destino = enlaceWhatsApp(redactar(datos, aceptada));
     setEnlace(destino);
     window.open(destino, "_blank", "noopener,noreferrer");
   }
@@ -144,6 +163,52 @@ export function FormularioWhatsApp() {
             <option key={p}>{p}</option>
           ))}
         </select>
+      </div>
+      <div className="sm:col-span-2">
+        <label
+          htmlFor={`${base}-autorizacion`}
+          className="flex min-h-11 cursor-pointer items-start gap-3 py-2"
+        >
+          <input
+            id={`${base}-autorizacion`}
+            data-campo="autorizacion"
+            type="checkbox"
+            required
+            autoComplete="off"
+            checked={aceptada !== null}
+            onChange={(e) => {
+              setAceptada(e.target.checked ? new Date() : null);
+              setFaltaAceptar(false);
+              setEnlace("");
+            }}
+            aria-invalid={faltaAceptar || undefined}
+            aria-describedby={`${base}-autorizacion-ayuda${faltaAceptar ? ` ${base}-autorizacion-error` : ""}`}
+            className="mt-0.5 size-6 shrink-0 accent-azul"
+          />
+          <span>
+            Autorizo a RED AI a tratar los datos que escribo aquí para atender mi solicitud, conforme
+            a su política de privacidad.
+          </span>
+        </label>
+        <div className="pl-9">
+          <a
+            href="/privacidad"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex min-h-11 items-center font-semibold text-cian-oscuro underline underline-offset-4"
+          >
+            Leer la política de privacidad
+            <span className="sr-only"> (se abre en otra pestaña)</span>
+          </a>
+          <p id={`${base}-autorizacion-ayuda`} className="text-sm text-gris">
+            Es obligatoria para continuar. No autoriza el envío de publicidad.
+          </p>
+          {faltaAceptar && (
+            <p id={`${base}-autorizacion-error`} className="mt-2 font-semibold text-red-700">
+              Marca la casilla para autorizar el tratamiento de tus datos.
+            </p>
+          )}
+        </div>
       </div>
       <div className="sm:col-span-2">
         <button

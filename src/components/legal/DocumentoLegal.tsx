@@ -4,11 +4,12 @@ import { impedirPublicacion } from "@/lib/borrador";
 
 export type Apartado = { id: string; titulo: string; contenido: ReactNode };
 
-type Props = { titulo: string; texto: string; apartados: Apartado[] };
+type Props = { titulo: string; texto: string; apartados: Apartado[]; vigencia: string };
 
 /* El propietario de RED AI todavía no aprueba estos textos. Al aprobarlos se
-   retira la línea `impedirPublicacion` y el `noindex` de cada página. */
-export function DocumentoLegal({ titulo, texto, apartados }: Props) {
+   retira la línea `impedirPublicacion` y el `noindex` de cada página, y se escribe
+   la fecha de publicación en `VIGENCIA`. */
+export function DocumentoLegal({ titulo, texto, apartados, vigencia }: Props) {
   impedirPublicacion(titulo);
   return (
     <>
@@ -32,7 +33,11 @@ export function DocumentoLegal({ titulo, texto, apartados }: Props) {
         </nav>
 
         <div className="max-w-3xl min-w-0">
-          <p className="cuerpo text-gris">Última actualización: 30 de diciembre de 2026.</p>
+          <p className="cuerpo text-gris">
+            {vigencia
+              ? `Vigente desde el ${vigencia}.`
+              : "Versión en revisión. Entrará en vigencia el día de su publicación en www.laredai.agency."}
+          </p>
           {apartados.map((a, i) => (
             <section
               key={a.id}

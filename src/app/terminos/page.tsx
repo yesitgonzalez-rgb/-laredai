@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DocumentoLegal, type Apartado } from "@/components/legal/DocumentoLegal";
-import { SITE } from "@/lib/site";
+import { SITE, VIGENCIA } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Términos de uso",
@@ -14,11 +14,15 @@ const APARTADOS: Apartado[] = [
     titulo: "Quién ofrece este sitio",
     contenido: (
       <>
-        <p>Este sitio presenta los servicios de RED AI.</p>
         <p>
-          RED AI es un nombre comercial. Su fundador es {SITE.fundador}. Puedes escribir a{" "}
-          {SITE.correo} o al WhatsApp {SITE.telefono}.
+          Este sitio y los servicios que presenta son de {SITE.fundador}, persona natural, que opera
+          comercialmente bajo el nombre {SITE.nombre}.
         </p>
+        <ul>
+          <li>Domicilio: {SITE.domicilio}.</li>
+          <li>Correo: {SITE.correo}.</li>
+          <li>WhatsApp: {SITE.telefono}.</li>
+        </ul>
       </>
     ),
   },
@@ -151,7 +155,10 @@ const APARTADOS: Apartado[] = [
           RED AI ofrece sus servicios desde Bogotá, Colombia. Estos términos no limitan los derechos
           que la ley colombiana te reconoce como consumidor.
         </p>
-        <p>Los cambios se publican en esta página con su fecha de actualización.</p>
+        <p>
+          Estos términos entran en vigencia el día de su publicación en www.laredai.agency. Los
+          cambios se publican en esta página con la fecha en que empiezan a regir.
+        </p>
       </>
     ),
   },
@@ -163,6 +170,7 @@ export default function Terminos() {
       titulo="Términos de uso"
       texto="Las condiciones para usar este sitio y entender la información que publica."
       apartados={APARTADOS}
+      vigencia={VIGENCIA.terminos}
     />
   );
 }

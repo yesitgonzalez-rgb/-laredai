@@ -8,7 +8,16 @@ export const SITE = {
   telefono: "+57 320 335 8826",
   correo: "laredaiagencia@gmail.com",
   fundador: "Yesit González Pedraza",
+  domicilio: "Cl. 10 No. 27-50, C.C. Factory, Bogotá D. C., Colombia",
 } as const;
+
+/* Fecha en que la versión actual de cada texto legal se publicó en el dominio
+   oficial, por ejemplo "5 de enero de 2027". Vacía mientras no esté publicada: una
+   vista previa no da vigencia. La de privacidad queda en cada autorización. */
+export const VIGENCIA: { privacidad: string; terminos: string } = {
+  privacidad: "",
+  terminos: "",
+};
 
 /* Solo perfiles comprobados. Instagram falta: el enlace anterior no llevaba al perfil. */
 export const REDES = [
