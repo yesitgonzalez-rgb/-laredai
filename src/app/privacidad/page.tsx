@@ -131,7 +131,11 @@ const APARTADOS: Apartado[] = [
           <li>Google Gemini y OpenAI: inteligencia artificial del chat.</li>
           <li>Twilio, Telegram y Meta: mensajes que envíes al asistente por esos canales.</li>
           <li>WhatsApp, de Meta: mensajes que decides enviarnos.</li>
-          <li>Facebook, de Meta: solo si abres el enlace a nuestra página.</li>
+          <li>
+            Instagram y Facebook, servicios de Meta, y YouTube, servicio de Google: si accedes a
+            nuestros perfiles, estas plataformas pueden tratar datos personales conforme a sus propias
+            políticas de privacidad.
+          </li>
         </ul>
         <p>
           Algunos de estos proveedores procesan datos fuera de Colombia, por ejemplo en Estados

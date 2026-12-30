@@ -116,8 +116,8 @@ const APARTADOS: Apartado[] = [
     titulo: "Enlaces externos",
     contenido: (
       <p>
-        Algunos enlaces llevan a WhatsApp, Facebook o sitios de proyectos. Cada uno tiene sus propias
-        condiciones y políticas.
+        Algunos enlaces llevan a WhatsApp, Instagram, YouTube, Facebook o sitios de proyectos. Estos
+        servicios y sitios externos se rigen por sus propias condiciones.
       </p>
     ),
   },
