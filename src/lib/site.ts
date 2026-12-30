@@ -19,10 +19,16 @@ export const VIGENCIA: { privacidad: string; terminos: string } = {
   terminos: "",
 };
 
-/* Solo perfiles comprobados. Instagram falta: el enlace anterior no llevaba al perfil. */
+/* Perfiles oficiales confirmados por RED AI. */
 export const REDES = [
-  { texto: "Facebook", href: "https://www.facebook.com/profile.php?id=61586467695359" },
-];
+  { red: "instagram", texto: "Instagram", href: "https://www.instagram.com/redai.agencia/" },
+  { red: "youtube", texto: "YouTube", href: "https://www.youtube.com/@laredaiagencia" },
+  {
+    red: "facebook",
+    texto: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61586467695359",
+  },
+] as const;
 
 const WHATSAPP = "https://wa.me/573203358826";
 

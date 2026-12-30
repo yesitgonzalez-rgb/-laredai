@@ -4,6 +4,7 @@ import { Pasos } from "@/components/secciones/Pasos";
 import { PortadaInterior } from "@/components/secciones/PortadaInterior";
 import { Seccion } from "@/components/secciones/Seccion";
 import { Boton } from "@/components/ui/Boton";
+import { IconoRed } from "@/components/ui/IconoRed";
 import { metadatos } from "@/lib/metadatos";
 import { REDES, SITE, enlaceWhatsApp } from "@/lib/site";
 
@@ -37,22 +38,6 @@ export default function Contacto() {
               <dt className="text-sm text-niebla">WhatsApp</dt>
               <dd className="mt-1 text-lg font-bold">{SITE.telefono}</dd>
             </div>
-            {REDES.map((r) => (
-              <div key={r.href} className="border-b border-linea py-5">
-                <dt className="text-sm text-niebla">{r.texto}</dt>
-                <dd className="mt-1">
-                  <a
-                    href={r.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-8 items-center text-lg font-bold underline underline-offset-4 hover:text-cian"
-                  >
-                    Página de RED AI
-                    <span className="sr-only"> (se abre en otra pestaña)</span>
-                  </a>
-                </dd>
-              </div>
-            ))}
             <div className="border-b border-linea py-5">
               <dt className="text-sm text-niebla">Correo</dt>
               <dd className="mt-1">
@@ -62,6 +47,27 @@ export default function Contacto() {
                 >
                   {SITE.correo}
                 </a>
+              </dd>
+            </div>
+            <div className="border-b border-linea py-5">
+              <dt className="text-sm text-niebla">Redes sociales</dt>
+              <dd className="mt-1">
+                <ul className="flex flex-wrap gap-x-6">
+                  {REDES.map((r) => (
+                    <li key={r.href}>
+                      <a
+                        href={r.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center gap-2 text-lg font-bold underline underline-offset-4 hover:text-cian"
+                      >
+                        <IconoRed red={r.red} />
+                        {r.texto}
+                        <span className="sr-only"> (se abre en otra pestaña)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </dd>
             </div>
           </dl>

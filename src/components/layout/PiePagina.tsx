@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GRUPOS, LEGALES, REDES, SITE, enlaceWhatsApp } from "@/lib/site";
+import { IconoRed } from "@/components/ui/IconoRed";
 import { Logo } from "./Logo";
 
 const ENLACE = "inline-block py-2.5 leading-6 text-niebla hover:text-white";
@@ -57,7 +58,13 @@ export function PiePagina() {
               </li>
               {REDES.map((r) => (
                 <li key={r.href}>
-                  <a href={r.href} target="_blank" rel="noopener noreferrer" className={ENLACE}>
+                  <a
+                    href={r.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 py-2.5 leading-6 text-niebla hover:text-white"
+                  >
+                    <IconoRed red={r.red} />
                     {r.texto}
                     <span className="sr-only"> (se abre en otra pestaña)</span>
                   </a>
