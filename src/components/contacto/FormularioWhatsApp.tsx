@@ -6,7 +6,8 @@ import { enlaceWhatsApp } from "@/lib/site";
 const NECESIDADES = [
   "Sitio web o portal",
   "Tienda en línea o catálogo",
-  "Aplicación o sistema interno",
+  "App móvil",
+  "Sistema o plataforma para la empresa",
   "Agente de IA o automatización",
   "Marketing digital",
   "Video, fotografía o piezas gráficas",

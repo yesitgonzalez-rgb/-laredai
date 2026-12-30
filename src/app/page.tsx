@@ -129,7 +129,12 @@ export default function Inicio() {
                         {x.nombre}
                       </Link>
                     </h4>
-                    <p className="mt-0.5 mb-2 text-gris">{x.resumen}</p>
+                    <p className="mt-0.5 mb-2 text-gris">
+                      {x.destacado && (
+                        <strong className="font-semibold text-azul">{x.destacado} </strong>
+                      )}
+                      {x.resumen}
+                    </p>
                     <EtiquetaEstado estado={x.estado} />
                   </li>
                 ))}

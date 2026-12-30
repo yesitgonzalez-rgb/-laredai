@@ -66,9 +66,9 @@ export const MENU: EntradaMenu[] = [
         detalle: "Catálogo, carrito y pedidos",
       },
       {
-        texto: "Aplicaciones",
+        texto: "Apps y sistemas",
         href: "/aplicaciones",
-        detalle: "Sistemas de gestión, reservas y apps",
+        detalle: "Apps móviles, gestión y reservas",
       },
       {
         texto: "Soporte",

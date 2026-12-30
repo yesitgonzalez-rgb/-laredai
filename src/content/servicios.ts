@@ -1,6 +1,13 @@
 import type { EstadoServicio } from "./estados";
 
-type Servicio = { nombre: string; resumen: string; href: string; estado: EstadoServicio };
+type Servicio = {
+  nombre: string;
+  /* Comienzo del resumen que se muestra resaltado. */
+  destacado?: string;
+  resumen: string;
+  href: string;
+  estado: EstadoServicio;
+};
 
 /* «Disponible» exige un trabajo que se pueda mostrar. Sin esa evidencia, el
    servicio es «Implementable». */
@@ -38,8 +45,10 @@ export const SERVICIOS: { grupo: string; servicios: Servicio[] }[] = [
         estado: "Disponible",
       },
       {
-        nombre: "Aplicaciones y sistemas",
-        resumen: "Gestión, reservas, portales privados y apps.",
+        nombre: "Apps y sistemas",
+        destacado: "Aplicaciones móviles para Android y iPhone,",
+        resumen:
+          "plataformas web y sistemas empresariales a la medida para gestionar clientes, inventarios, pedidos y procesos.",
         href: "/aplicaciones",
         estado: "Implementable",
       },

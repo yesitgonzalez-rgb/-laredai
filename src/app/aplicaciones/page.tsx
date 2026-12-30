@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CapasSistema } from "@/components/desarrollo/CapasSistema";
-import { PanelReservas } from "@/components/desarrollo/PanelReservas";
+import { TelefonoEjemplo } from "@/components/desarrollo/TelefonoEjemplo";
 import { AlcanceServicio, type Alcance } from "@/components/secciones/AlcanceServicio";
 import { CierreOrientacion } from "@/components/secciones/CierreOrientacion";
 import { Comparacion, type Opcion } from "@/components/secciones/Comparacion";
@@ -10,15 +10,41 @@ import { Pasos } from "@/components/secciones/Pasos";
 import { PortadaInterior } from "@/components/secciones/PortadaInterior";
 import { Seccion } from "@/components/secciones/Seccion";
 import { BotonOrientacion } from "@/components/ui/BotonOrientacion";
+import { EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
+import { SITE } from "@/lib/site";
+
+const DESCRIPCION =
+  "Apps móviles para Android y iPhone, plataformas web y sistemas de gestión a la medida de cada empresa, según evaluación y alcance.";
 
 export const metadata: Metadata = {
-  title: "Aplicaciones y sistemas",
-  description:
-    "Sistemas de gestión, reservas, portales privados y aplicaciones web o móviles, desarrollados según el proceso de cada empresa.",
+  title: "Apps y sistemas",
+  description: DESCRIPCION,
   alternates: { canonical: "/aplicaciones" },
+  openGraph: {
+    title: "Apps y sistemas a la medida de tu empresa | RED AI",
+    description: DESCRIPCION,
+    url: "/aplicaciones",
+    siteName: SITE.nombre,
+    locale: "es_CO",
+    type: "website",
+  },
 };
 
 const ALCANCES: Alcance[] = [
+  {
+    nombre: "App móvil",
+    estado: "Implementable",
+    cuando:
+      "Cuando tus clientes o tu equipo la usarán a menudo, o hacen falta la cámara, la ubicación o los avisos del teléfono.",
+    incluye: ["Diseño para Android y iPhone", "Notificaciones", "Preparación y envío a las tiendas"],
+  },
+  {
+    nombre: "Plataforma web",
+    estado: "Implementable",
+    cuando:
+      "Cuando ofreces un servicio en línea y tus usuarios deben entrar desde el navegador, sin instalar nada.",
+    incluye: ["Uso en computador y celular", "Varios tipos de usuario", "Módulos por etapas"],
+  },
   {
     nombre: "Sistema de gestión",
     estado: "Implementable",
@@ -40,12 +66,6 @@ const ALCANCES: Alcance[] = [
     incluye: ["Acceso personal", "Formularios y consultas", "Avisos por correo"],
   },
   {
-    nombre: "Aplicación móvil",
-    estado: "Implementable",
-    cuando: "Cuando el uso es diario o hacen falta funciones propias del teléfono.",
-    incluye: ["Diseño para el teléfono", "Notificaciones", "Publicación en las tiendas"],
-  },
-  {
     nombre: "Datos e integraciones",
     estado: "Implementable",
     cuando: "Cuando la información está repartida y ninguna herramienta la muestra completa.",
@@ -53,23 +73,53 @@ const ALCANCES: Alcance[] = [
   },
 ];
 
+const TELEFONOS: Opcion[] = [
+  {
+    titulo: "Android",
+    texto: "Se publica en Google Play y funciona en teléfonos de muchas marcas y tamaños.",
+    puntos: [
+      "Se define qué versiones y pantallas debe cubrir",
+      "La cuenta de Google Play tiene un pago único",
+      "Google revisa la app antes de publicarla",
+    ],
+  },
+  {
+    titulo: "iPhone",
+    texto: "Se publica en la App Store, la tienda de Apple.",
+    puntos: [
+      "Se define desde qué versión debe funcionar",
+      "La cuenta de Apple se renueva cada año",
+      "Apple revisa la app y cada actualización",
+    ],
+  },
+  {
+    titulo: "Los dos",
+    texto: "A veces se comparte parte del trabajo. Depende de las funciones y del uso que haga de cada teléfono.",
+    puntos: [
+      "Los teléfonos de prueba se acuerdan en el alcance",
+      "Cada tienda tiene su propio envío y revisión",
+      "Se puede empezar por uno y sumar el otro",
+    ],
+  },
+];
+
 const FORMATOS: Opcion[] = [
   {
-    titulo: "Aplicación web",
-    texto: "Se abre en el navegador, en computador o celular. Suele ser el mejor punto de partida.",
+    titulo: "App móvil",
+    texto: "Se instala en el teléfono. Conviene si se usa a diario, sin conexión o con la cámara.",
+    puntos: [
+      "Queda a mano en la pantalla del teléfono",
+      "Puede enviar avisos y usar funciones del equipo",
+      "Hay que mantenerla al ritmo de Android y iPhone",
+    ],
+  },
+  {
+    titulo: "Plataforma web",
+    texto: "Se abre en el navegador, en computador o celular. Suele ser la forma más sencilla de empezar.",
     puntos: [
       "No hay que instalar nada",
       "Una sola versión para mantener",
       "Los cambios llegan a todos al mismo tiempo",
-    ],
-  },
-  {
-    titulo: "Aplicación móvil",
-    texto: "Se instala en el teléfono. Conviene si se usa a diario, sin conexión o con la cámara.",
-    puntos: [
-      "Apple y Google revisan y aprueban la publicación",
-      "Necesita cuentas de desarrollador de la empresa",
-      "Hay que mantenerla al ritmo de cada sistema",
     ],
   },
 ];
@@ -119,10 +169,18 @@ export default function Aplicaciones() {
   return (
     <>
       <PortadaInterior
-        titulo="Aplicaciones y sistemas a la medida del proceso"
-        texto="Construimos sistemas de gestión, reservas, portales y aplicaciones para que la información esté en un solo lugar y cada persona sepa qué sigue."
-        acciones={<BotonOrientacion />}
-        lateral={<PanelReservas />}
+        titulo="Apps y sistemas a la medida de tu empresa"
+        texto="Desarrollamos apps móviles para Android y iPhone, y también plataformas web, sistemas de gestión, reservas y portales. Cada proyecto parte de lo que necesitan tus clientes y tu equipo."
+        acciones={
+          <div className="flex w-full flex-col gap-6 sm:items-start">
+            <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-niebla">
+              <EtiquetaEstado estado="Implementable" oscuro />
+              Se puede desarrollar, según evaluación y alcance.
+            </p>
+            <BotonOrientacion />
+          </div>
+        }
+        lateral={<TelefonoEjemplo />}
       />
 
       <Seccion>
@@ -137,7 +195,18 @@ export default function Aplicaciones() {
       </Seccion>
 
       <Seccion fondo="papel">
-        <h2 className="titular titular-lg mb-12 max-w-3xl">¿En el navegador o en el teléfono?</h2>
+        <div className="mb-12 grid gap-6 lg:mb-16 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <h2 className="titular titular-lg max-w-2xl">Tu app para Android y iPhone</h2>
+          <p className="cuerpo text-gris">
+            Las cuentas de las tiendas quedan a nombre de tu empresa. Google y Apple deciden si
+            aprueban la publicación.
+          </p>
+        </div>
+        <Comparacion opciones={TELEFONOS} />
+      </Seccion>
+
+      <Seccion>
+        <h2 className="titular titular-lg mb-12 max-w-3xl">¿App móvil o plataforma web?</h2>
         <Comparacion opciones={FORMATOS} />
       </Seccion>
 
@@ -158,7 +227,13 @@ export default function Aplicaciones() {
       </Seccion>
 
       <Seccion fondo="papel">
-        <h2 className="titular titular-lg mb-12 max-w-2xl">Cómo se construye</h2>
+        <div className="mb-12 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <h2 className="titular titular-lg max-w-2xl">Cómo se construye</h2>
+          <p className="cuerpo text-gris">
+            RED AI lidera y coordina el proyecto. Si hace falta, participan especialistas aliados, y
+            la cotización lo indica.
+          </p>
+        </div>
         <Pasos pasos={PROCESO} />
       </Seccion>
 

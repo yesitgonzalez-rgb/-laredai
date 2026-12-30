@@ -109,7 +109,7 @@ const BLOQUES: Bloque[] = [
       "Paneles y reportes con datos del día",
     ],
     requiere: "Una persona que conozca el proceso y pueda decidir cambios.",
-    enlace: { texto: "Ver aplicaciones y sistemas", href: "/aplicaciones" },
+    enlace: { texto: "Ver apps y sistemas", href: "/aplicaciones" },
     imagen: <PanelOperaciones />,
   },
   {

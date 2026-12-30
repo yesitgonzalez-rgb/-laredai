@@ -39,3 +39,19 @@ El bot, su base de datos y sus plazos no se modificaron. Lo siguiente sale de su
 | Acceso | Sin documentar | Definir quién puede leer conversaciones |
 | Aviso de datos | El chat no enlaza la política | Decidirlo cuando la política esté vigente |
 | Presentación | Usa el nombre «La Red AI Agency» y color verde; el botón puede tapar texto | Ajustarlo con autorización |
+
+## Ajuste posterior: Apps y sistemas (2026-12-29, solo en local)
+Respaldo: `2026-12-29_antes-apps-y-sistemas`. La ruta `/aplicaciones` y el estado «Implementable» no cambian.
+- Menú, servicios, Soluciones y Soporte usan el nombre «Apps y sistemas».
+- La app móvil va primero y hay una sección nueva sobre Android y iPhone.
+- El formulario de contacto incluye la opción «App móvil».
+- En la portada, la descripción del servicio empieza por las aplicaciones móviles, resaltadas (`destacado` en `src/content/servicios.ts`). Respaldo: `2026-12-29_antes-servicios-inicio`.
+- No se presenta ninguna app como terminada: falta una demostración real validada.
+
+### Mejoras de la auditoría (2026-12-29, solo en local)
+Respaldo completo: `2026-12-29_antes-mejoras-apps`.
+- «Plataforma web» es un servicio aparte y el estado «Implementable» se ve desde el primer bloque.
+- `TelefonoEjemplo` reemplaza la agenda. Es una pantalla inventada y su pie lo dice. `PanelReservas` queda sin uso, sin eliminar.
+- Las tiendas figuran como «Preparación y envío». Los teléfonos de prueba se acuerdan en el alcance.
+- La página tiene título y descripción propios para compartir. Falta la imagen, reservada para la etapa E.
+- Pendientes de la etapa E: mapa del sitio e imagen social. El botón del chat no se modificó.

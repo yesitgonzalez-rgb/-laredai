@@ -54,7 +54,7 @@ const ALCANCES: Alcance[] = [
     incluye: ["Correcciones", "Actualizaciones", "Cambios de contenido acordados"],
   },
   {
-    nombre: "Aplicaciones y sistemas",
+    nombre: "Apps y sistemas",
     estado: "Implementable",
     cuando: "Para resolver fallas y conservar los datos mientras la empresa los usa a diario.",
     incluye: ["Errores y permisos", "Copias y recuperación", "Mejoras funcionales"],
