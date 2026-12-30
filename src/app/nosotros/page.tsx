@@ -8,8 +8,8 @@ import { Seccion } from "@/components/secciones/Seccion";
 import { Boton } from "@/components/ui/Boton";
 import { BotonOrientacion } from "@/components/ui/BotonOrientacion";
 import { EnlaceFlecha } from "@/components/ui/EnlaceFlecha";
-import { Pendiente } from "@/components/ui/Pendiente";
 import { metadatos } from "@/lib/metadatos";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = metadatos({
   titulo: "Nosotros: agencia de tecnología en Bogotá",
@@ -159,17 +159,10 @@ export default function Nosotros() {
 
       <Seccion fondo="papel" className="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <h2 className="titular titular-lg">Quién dirige RED AI</h2>
-        <ul className="cuerpo space-y-4">
-          <li>
-            <Pendiente>nombre y cargo que se van a publicar</Pendiente>
-          </li>
-          <li>
-            <Pendiente>trayectoria y formación, con datos confirmados</Pendiente>
-          </li>
-          <li>
-            <Pendiente>autorización para usar la fotografía</Pendiente>
-          </li>
-        </ul>
+        <div>
+          <p className="titular text-2xl">{SITE.fundador}</p>
+          <p className="cuerpo mt-2 text-gris">Fundador de RED AI</p>
+        </div>
       </Seccion>
 
       <CierreOrientacion

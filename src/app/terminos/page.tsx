@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DocumentoLegal, type Apartado } from "@/components/legal/DocumentoLegal";
-import { Pendiente } from "@/components/ui/Pendiente";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Términos de uso (borrador)",
+  title: "Términos de uso",
   robots: { index: false, follow: false },
 };
 
@@ -16,7 +16,8 @@ const APARTADOS: Apartado[] = [
       <>
         <p>Este sitio presenta los servicios de RED AI.</p>
         <p>
-          <Pendiente>razón social o persona natural, NIT, domicilio y correo</Pendiente>
+          RED AI es un nombre comercial. Su fundador es {SITE.fundador}. Puedes escribir a{" "}
+          {SITE.correo} o al WhatsApp {SITE.telefono}.
         </p>
       </>
     ),
@@ -64,7 +65,8 @@ const APARTADOS: Apartado[] = [
           pagos, soporte y responsabilidades. Este documento no los reemplaza.
         </p>
         <p>
-          <Pendiente>vigencia de las cotizaciones y orden de prioridad entre documentos</Pendiente>
+          Consulta en tu cotización hasta cuándo es válida. Si no lo dice, pregúntanos antes de
+          aceptarla.
         </p>
       </>
     ),
@@ -100,10 +102,7 @@ const APARTADOS: Apartado[] = [
           propios sin autorización.
         </p>
         <p>
-          <Pendiente>
-            titularidad de la marca, el logo y los contenidos; la propiedad de los trabajos
-            contratados debe definirse en cada contrato
-          </Pendiente>
+          La propiedad de los trabajos contratados se define en cada contrato.
         </p>
       </>
     ),
@@ -125,7 +124,7 @@ const APARTADOS: Apartado[] = [
       <>
         <p>El sitio puede tener interrupciones por mantenimiento o por fallas de proveedores.</p>
         <p>
-          <Pendiente>alcance y límites de responsabilidad, redactados por un abogado</Pendiente>
+          La información es general. Antes de tomar una decisión importante, confírmala con nosotros.
         </p>
       </>
     ),
@@ -139,7 +138,7 @@ const APARTADOS: Apartado[] = [
         <Link href="/privacidad" className="font-semibold text-cian-oscuro underline underline-offset-4">
           política de privacidad
         </Link>
-        , que también está en borrador.
+        .
       </p>
     ),
   },
@@ -147,12 +146,13 @@ const APARTADOS: Apartado[] = [
     id: "ley",
     titulo: "Ley aplicable y cambios",
     contenido: (
-      <p>
-        <Pendiente>
-          ley aplicable, solución de conflictos, derechos del consumidor, fecha de vigencia y forma de
-          avisar los cambios
-        </Pendiente>
-      </p>
+      <>
+        <p>
+          RED AI ofrece sus servicios desde Bogotá, Colombia. Estos términos no limitan los derechos
+          que la ley colombiana te reconoce como consumidor.
+        </p>
+        <p>Los cambios se publican en esta página con su fecha de actualización.</p>
+      </>
     ),
   },
 ];

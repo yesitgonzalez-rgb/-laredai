@@ -7,7 +7,6 @@ import { Seccion } from "@/components/secciones/Seccion";
 import { Boton } from "@/components/ui/Boton";
 import { EnlaceFlecha } from "@/components/ui/EnlaceFlecha";
 import { EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
-import { Pendiente } from "@/components/ui/Pendiente";
 import { PROYECTOS } from "@/content/proyectos";
 import { metadatos } from "@/lib/metadatos";
 
@@ -90,10 +89,11 @@ export default async function FichaProyecto({ params }: Props) {
             </div>
           ))}
         </div>
-        <p className="cuerpo mt-12 border-t border-borde pt-8">
-          <strong>Participación de RED AI.</strong>{" "}
-          {p.participacion ?? <Pendiente>{p.participacionPendiente}</Pendiente>}
-        </p>
+        {p.participacion && (
+          <p className="cuerpo mt-12 border-t border-borde pt-8">
+            <strong>Participación de RED AI.</strong> {p.participacion}
+          </p>
+        )}
       </Seccion>
 
       <Seccion fondo="papel" className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">

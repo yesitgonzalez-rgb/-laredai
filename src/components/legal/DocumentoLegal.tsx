@@ -6,7 +6,8 @@ export type Apartado = { id: string; titulo: string; contenido: ReactNode };
 
 type Props = { titulo: string; texto: string; apartados: Apartado[] };
 
-/* Borrador para revisión profesional. Nunca debe publicarse en este estado. */
+/* El propietario de RED AI todavía no aprueba estos textos. Al aprobarlos se
+   retira la línea `impedirPublicacion` y el `noindex` de cada página. */
 export function DocumentoLegal({ titulo, texto, apartados }: Props) {
   impedirPublicacion(titulo);
   return (
@@ -31,13 +32,7 @@ export function DocumentoLegal({ titulo, texto, apartados }: Props) {
         </nav>
 
         <div className="max-w-3xl min-w-0">
-          <div role="note" className="cuerpo border-2 border-dashed border-cian-oscuro bg-papel p-6">
-            <p className="text-lg font-bold">Borrador local, sin vigencia</p>
-            <p className="mt-2 text-gris">
-              Falta confirmar los datos marcados como «Pendiente» y la revisión de un abogado. Este
-              texto no es asesoría jurídica ni prueba de cumplimiento legal.
-            </p>
-          </div>
+          <p className="cuerpo text-gris">Última actualización: 30 de diciembre de 2026.</p>
           {apartados.map((a, i) => (
             <section
               key={a.id}

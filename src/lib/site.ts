@@ -6,6 +6,8 @@ export const SITE = {
     "Diseñamos, desarrollamos e integramos soluciones digitales que ayudan a las empresas a vender, comunicar, operar y crecer.",
   ciudad: "Bogotá, Colombia",
   telefono: "+57 320 335 8826",
+  correo: "laredaiagencia@gmail.com",
+  fundador: "Yesit González Pedraza",
 } as const;
 
 /* Solo perfiles comprobados. Instagram falta: el enlace anterior no llevaba al perfil. */

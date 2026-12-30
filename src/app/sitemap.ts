@@ -3,7 +3,7 @@ import { PROYECTOS } from "@/content/proyectos";
 import { GRUPOS, SITE } from "@/lib/site";
 
 /* Las páginas salen del menú y de las fichas de proyectos. Los textos legales
-   no están mientras sean borradores: se agregan al aprobarlos. */
+   se agregan cuando estén aprobados. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const rutas = [
     "",

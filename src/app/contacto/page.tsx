@@ -4,7 +4,6 @@ import { Pasos } from "@/components/secciones/Pasos";
 import { PortadaInterior } from "@/components/secciones/PortadaInterior";
 import { Seccion } from "@/components/secciones/Seccion";
 import { Boton } from "@/components/ui/Boton";
-import { Pendiente } from "@/components/ui/Pendiente";
 import { metadatos } from "@/lib/metadatos";
 import { REDES, SITE, enlaceWhatsApp } from "@/lib/site";
 
@@ -54,10 +53,15 @@ export default function Contacto() {
                 </dd>
               </div>
             ))}
-            <div className="border-b border-linea py-5 leading-8">
-              <dt className="text-sm text-niebla">Otros canales</dt>
+            <div className="border-b border-linea py-5">
+              <dt className="text-sm text-niebla">Correo</dt>
               <dd className="mt-1">
-                <Pendiente oscuro>correo, Instagram, dirección y horario</Pendiente>
+                <a
+                  href={`mailto:${SITE.correo}`}
+                  className="inline-flex min-h-8 items-center text-lg font-bold break-all underline underline-offset-4 hover:text-cian"
+                >
+                  {SITE.correo}
+                </a>
               </dd>
             </div>
           </dl>

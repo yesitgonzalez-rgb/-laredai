@@ -4,6 +4,9 @@ import { Logo } from "./Logo";
 
 const ENLACE = "inline-block py-2.5 leading-6 text-niebla hover:text-white";
 
+/* En pantallas angostas el correo se parte antes de la arroba. */
+const [USUARIO, DOMINIO] = SITE.correo.split("@");
+
 const COLUMNAS = [...GRUPOS, { titulo: "Legal", enlaces: LEGALES }];
 
 export function PiePagina() {
@@ -44,6 +47,12 @@ export function PiePagina() {
                 >
                   WhatsApp <span className="whitespace-nowrap">{SITE.telefono}</span>
                   <span className="sr-only"> (se abre en otra pestaña)</span>
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${SITE.correo}`} className={ENLACE}>
+                  {USUARIO}
+                  <wbr />@{DOMINIO}
                 </a>
               </li>
               {REDES.map((r) => (

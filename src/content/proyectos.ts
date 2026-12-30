@@ -12,9 +12,8 @@ export type Proyecto = {
   contexto: string;
   necesidad: string;
   solucion: string;
-  /* Sin confirmar: qué hizo RED AI y qué hizo un tercero. */
+  /* Solo cuando está confirmada. Sin ella, la ficha no atribuye el trabajo a nadie. */
   participacion?: string;
-  participacionPendiente?: string;
   funciones: { titulo: string; texto: string }[];
   limites: string[];
   /* Sin enlace cuando la dirección no se puede abrir de forma pública. */
@@ -88,7 +87,6 @@ export const PROYECTOS: Proyecto[] = [
       "Un mueble a la medida no se vende con un precio fijo. El sitio debe mostrar estilos y ayudar a pedir una cotización sin perder de vista qué le interesó a la persona.",
     solucion:
       "El catálogo se recorre por ambiente y por estilo. El carrito no cobra: reúne lo elegido en un mensaje de WhatsApp para pedir la cotización.",
-    participacionPendiente: "qué partes realizó RED AI y cuáles realizó otra persona",
     funciones: [
       {
         titulo: "Catálogo por ambiente",
