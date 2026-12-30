@@ -5,14 +5,15 @@ import { PortadaInterior } from "@/components/secciones/PortadaInterior";
 import { Seccion } from "@/components/secciones/Seccion";
 import { Boton } from "@/components/ui/Boton";
 import { Pendiente } from "@/components/ui/Pendiente";
+import { metadatos } from "@/lib/metadatos";
 import { REDES, SITE, enlaceWhatsApp } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contacto",
-  description:
-    "Escríbenos por WhatsApp o prepara tu mensaje con un formulario corto. La orientación inicial es gratuita.",
-  alternates: { canonical: "/contacto" },
-};
+export const metadata: Metadata = metadatos({
+  titulo: "Contacto y orientación gratuita",
+  descripcion:
+    "Escríbele a RED AI por WhatsApp o prepara tu mensaje con un formulario corto. La orientación inicial es gratuita.",
+  ruta: "/contacto",
+});
 
 const DESPUES = [
   { titulo: "Leemos tu mensaje", texto: "Si falta algo para entender el caso, te lo preguntamos por WhatsApp." },

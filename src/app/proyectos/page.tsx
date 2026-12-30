@@ -7,13 +7,14 @@ import { EnlaceFlecha } from "@/components/ui/EnlaceFlecha";
 import { EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
 import { ESTADOS_PROYECTOS } from "@/content/estados";
 import { PROYECTOS } from "@/content/proyectos";
+import { metadatos } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Proyectos",
-  description:
+export const metadata: Metadata = metadatos({
+  titulo: "Proyectos digitales",
+  descripcion:
     "Proyectos digitales de RED AI y de clientes que autorizaron mostrarlos: qué necesitaban, qué hacen hoy y qué no incluyen todavía.",
-  alternates: { canonical: "/proyectos" },
-};
+  ruta: "/proyectos",
+});
 
 export default function Proyectos() {
   return (

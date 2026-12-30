@@ -17,13 +17,14 @@ import { BotonOrientacion } from "@/components/ui/BotonOrientacion";
 import { EnlaceFlecha } from "@/components/ui/EnlaceFlecha";
 import { EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
 import type { EstadoServicio } from "@/content/estados";
+import { metadatos } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Soluciones empresariales",
-  description:
+export const metadata: Metadata = metadatos({
+  titulo: "Soluciones digitales para empresas",
+  descripcion:
     "Soluciones digitales para vender, comunicar, atender, operar e integrar herramientas, con una sección para el sector salud.",
-  alternates: { canonical: "/soluciones" },
-};
+  ruta: "/soluciones",
+});
 
 type Bloque = {
   id: string;

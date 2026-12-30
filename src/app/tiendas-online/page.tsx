@@ -11,13 +11,14 @@ import { Seccion } from "@/components/secciones/Seccion";
 import { Boton } from "@/components/ui/Boton";
 import { BotonOrientacion } from "@/components/ui/BotonOrientacion";
 import { EnlaceFlecha } from "@/components/ui/EnlaceFlecha";
+import { metadatos } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Tiendas online",
-  description:
+export const metadata: Metadata = metadatos({
+  titulo: "Tiendas online con pedidos por WhatsApp",
+  descripcion:
     "Tiendas con catálogo, buscador, carrito y pedidos por WhatsApp. Pagos en línea e inventario se implementan según cada proyecto.",
-  alternates: { canonical: "/tiendas-online" },
-};
+  ruta: "/tiendas-online",
+});
 
 const RECORRIDO = [
   { titulo: "Encontrar", texto: "Un catálogo por líneas y un buscador con sugerencias." },

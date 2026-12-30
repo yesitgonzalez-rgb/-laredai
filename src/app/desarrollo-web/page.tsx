@@ -9,13 +9,14 @@ import { Principios } from "@/components/secciones/Principios";
 import { Seccion } from "@/components/secciones/Seccion";
 import { BotonOrientacion } from "@/components/ui/BotonOrientacion";
 import { EnlaceFlecha } from "@/components/ui/EnlaceFlecha";
+import { metadatos } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Desarrollo web",
-  description:
+export const metadata: Metadata = metadatos({
+  titulo: "Desarrollo web para empresas",
+  descripcion:
     "Sitios corporativos, páginas comerciales, portales y plataformas web, con el estado real de cada servicio y cotización personalizada.",
-  alternates: { canonical: "/desarrollo-web" },
-};
+  ruta: "/desarrollo-web",
+});
 
 const ALCANCES: Alcance[] = [
   {

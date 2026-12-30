@@ -9,13 +9,14 @@ import { Principios } from "@/components/secciones/Principios";
 import { Seccion } from "@/components/secciones/Seccion";
 import { BotonOrientacion } from "@/components/ui/BotonOrientacion";
 import { EnlaceFlecha } from "@/components/ui/EnlaceFlecha";
+import { metadatos } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Marketing digital",
-  description:
+export const metadata: Metadata = metadatos({
+  titulo: "Marketing digital para empresas",
+  descripcion:
     "Estrategia, campañas en Meta Ads y Google Ads, piezas y captación de prospectos, con honorarios separados de la inversión publicitaria.",
-  alternates: { canonical: "/marketing-digital" },
-};
+  ruta: "/marketing-digital",
+});
 
 const ALCANCES: Alcance[] = [
   {

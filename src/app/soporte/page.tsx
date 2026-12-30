@@ -8,13 +8,14 @@ import { PortadaInterior } from "@/components/secciones/PortadaInterior";
 import { Seccion } from "@/components/secciones/Seccion";
 import { PanelSolicitudes } from "@/components/soporte/PanelSolicitudes";
 import { BotonOrientacion } from "@/components/ui/BotonOrientacion";
+import { metadatos } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Soporte, mantenimiento y evolución",
-  description:
+export const metadata: Metadata = metadatos({
+  titulo: "Soporte y mantenimiento de sitios y sistemas",
+  descripcion:
     "Corrección de errores, actualizaciones y mejoras para sitios y sistemas. Canales, horarios y tiempos de respuesta se definen por contrato.",
-  alternates: { canonical: "/soporte" },
-};
+  ruta: "/soporte",
+});
 
 const TIPOS: Opcion[] = [
   {

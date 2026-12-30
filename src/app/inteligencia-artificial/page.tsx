@@ -13,13 +13,14 @@ import { Seccion } from "@/components/secciones/Seccion";
 import { BotonOrientacion } from "@/components/ui/BotonOrientacion";
 import { EnlaceFlecha } from "@/components/ui/EnlaceFlecha";
 import { EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
+import { metadatos } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Inteligencia artificial para empresas",
-  description:
+export const metadata: Metadata = metadatos({
+  titulo: "Inteligencia artificial para empresas",
+  descripcion:
     "Agentes de IA, asistentes guiados e inteligencia artificial dentro de sistemas empresariales, con el estado real de cada uno.",
-  alternates: { canonical: "/inteligencia-artificial" },
-};
+  ruta: "/inteligencia-artificial",
+});
 
 const DIFERENCIAS: Opcion[] = [
   {

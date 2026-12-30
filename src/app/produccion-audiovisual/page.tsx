@@ -10,13 +10,14 @@ import { Principios } from "@/components/secciones/Principios";
 import { Seccion } from "@/components/secciones/Seccion";
 import { BotonOrientacion } from "@/components/ui/BotonOrientacion";
 import { EnlaceFlecha } from "@/components/ui/EnlaceFlecha";
+import { metadatos } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Producción audiovisual",
-  description:
+export const metadata: Metadata = metadatos({
+  titulo: "Producción audiovisual para empresas",
+  descripcion:
     "Videos comerciales y de producto, reels, fotografía, animación y piezas gráficas, con alcance y permisos definidos desde la cotización.",
-  alternates: { canonical: "/produccion-audiovisual" },
-};
+  ruta: "/produccion-audiovisual",
+});
 
 const ALCANCES: Alcance[] = [
   {

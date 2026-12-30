@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AGENTES } from "@/content/agentes";
 import { ESTADOS_SERVICIOS } from "@/content/estados";
 import { SERVICIOS } from "@/content/servicios";
+import { metadatos } from "@/lib/metadatos";
 import { SITE } from "@/lib/site";
 import { PanelOperacion } from "@/components/home/PanelOperacion";
 import { RecorridoSolicitud } from "@/components/home/RecorridoSolicitud";
@@ -16,9 +17,11 @@ import { BotonOrientacion } from "@/components/ui/BotonOrientacion";
 import { EnlaceFlecha } from "@/components/ui/EnlaceFlecha";
 import { EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = metadatos({
+  titulo: "RED AI | Tecnología, creatividad e inteligencia para empresas",
+  descripcion: SITE.descripcion,
+  ruta: "/",
+});
 
 const OBJETIVOS = [
   {

@@ -11,24 +11,16 @@ import { PortadaInterior } from "@/components/secciones/PortadaInterior";
 import { Seccion } from "@/components/secciones/Seccion";
 import { BotonOrientacion } from "@/components/ui/BotonOrientacion";
 import { EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
-import { SITE } from "@/lib/site";
+import { metadatos } from "@/lib/metadatos";
 
 const DESCRIPCION =
   "Apps móviles para Android y iPhone, plataformas web y sistemas de gestión a la medida de cada empresa, según evaluación y alcance.";
 
-export const metadata: Metadata = {
-  title: "Apps y sistemas",
-  description: DESCRIPCION,
-  alternates: { canonical: "/aplicaciones" },
-  openGraph: {
-    title: "Apps y sistemas a la medida de tu empresa | RED AI",
-    description: DESCRIPCION,
-    url: "/aplicaciones",
-    siteName: SITE.nombre,
-    locale: "es_CO",
-    type: "website",
-  },
-};
+export const metadata: Metadata = metadatos({
+  titulo: "Apps móviles y sistemas a la medida",
+  descripcion: DESCRIPCION,
+  ruta: "/aplicaciones",
+});
 
 const ALCANCES: Alcance[] = [
   {

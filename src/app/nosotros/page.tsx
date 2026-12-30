@@ -9,13 +9,14 @@ import { Boton } from "@/components/ui/Boton";
 import { BotonOrientacion } from "@/components/ui/BotonOrientacion";
 import { EnlaceFlecha } from "@/components/ui/EnlaceFlecha";
 import { Pendiente } from "@/components/ui/Pendiente";
+import { metadatos } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Nosotros",
-  description:
-    "RED AI es una agencia integral de tecnología y soluciones digitales en Bogotá. Conoce cómo trabaja, qué hace directamente y cuándo participa un aliado.",
-  alternates: { canonical: "/nosotros" },
-};
+export const metadata: Metadata = metadatos({
+  titulo: "Nosotros: agencia de tecnología en Bogotá",
+  descripcion:
+    "RED AI es una agencia integral de tecnología y soluciones digitales en Bogotá. Conoce cómo trabaja y cuándo participa un aliado.",
+  ruta: "/nosotros",
+});
 
 const PROBLEMAS = [
   ["Vender", "Ordenar los interesados, las cotizaciones y los pedidos."],

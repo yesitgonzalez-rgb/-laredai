@@ -11,13 +11,14 @@ import { BotonOrientacion } from "@/components/ui/BotonOrientacion";
 import { EnlaceFlecha } from "@/components/ui/EnlaceFlecha";
 import { EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
 import type { Estado } from "@/content/estados";
+import { metadatos } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Automatización e integraciones",
-  description:
+export const metadata: Metadata = metadatos({
+  titulo: "Automatización e integraciones para empresas",
+  descripcion:
     "Automatización de procesos, integración entre plataformas, WhatsApp y otros canales, con registro, avisos y supervisión de personas.",
-  alternates: { canonical: "/automatizacion" },
-};
+  ruta: "/automatizacion",
+});
 
 const PARTES = [
   ["Evento", "Algo ocurre: llega un mensaje, un pedido o una fecha."],

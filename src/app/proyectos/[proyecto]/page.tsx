@@ -9,6 +9,7 @@ import { EnlaceFlecha } from "@/components/ui/EnlaceFlecha";
 import { EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
 import { Pendiente } from "@/components/ui/Pendiente";
 import { PROYECTOS } from "@/content/proyectos";
+import { metadatos } from "@/lib/metadatos";
 
 export const dynamicParams = false;
 
@@ -26,11 +27,11 @@ async function buscar(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await buscar(params);
   if (!p) return {};
-  return {
-    title: p.nombre,
-    description: p.resumen,
-    alternates: { canonical: `/proyectos/${p.slug}` },
-  };
+  return metadatos({
+    titulo: `${p.nombre}: proyecto digital`,
+    descripcion: p.resumen,
+    ruta: `/proyectos/${p.slug}`,
+  });
 }
 
 export default async function FichaProyecto({ params }: Props) {
