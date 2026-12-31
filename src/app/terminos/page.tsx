@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DocumentoLegal, type Apartado } from "@/components/legal/DocumentoLegal";
+import { metadatos } from "@/lib/metadatos";
 import { SITE, VIGENCIA } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Términos de uso",
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = metadatos({
+  titulo: "Términos de uso",
+  descripcion:
+    "Las condiciones para usar el sitio de RED AI y entender la información que publica.",
+  ruta: "/terminos",
+});
 
 const APARTADOS: Apartado[] = [
   {

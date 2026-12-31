@@ -15,8 +15,8 @@ export const SITE = {
    oficial, por ejemplo "5 de enero de 2027". Vacía mientras no esté publicada: una
    vista previa no da vigencia. La de privacidad queda en cada autorización. */
 export const VIGENCIA: { privacidad: string; terminos: string } = {
-  privacidad: "",
-  terminos: "",
+  privacidad: "30 de diciembre de 2026",
+  terminos: "30 de diciembre de 2026",
 };
 
 /* Perfiles oficiales confirmados por RED AI. */

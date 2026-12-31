@@ -1,16 +1,12 @@
 import type { ReactNode } from "react";
 import { PortadaInterior } from "@/components/secciones/PortadaInterior";
-import { impedirPublicacion } from "@/lib/borrador";
 
 export type Apartado = { id: string; titulo: string; contenido: ReactNode };
 
 type Props = { titulo: string; texto: string; apartados: Apartado[]; vigencia: string };
 
-/* El propietario de RED AI todavía no aprueba estos textos. Al aprobarlos se
-   retira la línea `impedirPublicacion` y el `noindex` de cada página, y se escribe
-   la fecha de publicación en `VIGENCIA`. */
+/* `vigencia` es la fecha de publicación en el dominio oficial (`VIGENCIA`). */
 export function DocumentoLegal({ titulo, texto, apartados, vigencia }: Props) {
-  impedirPublicacion(titulo);
   return (
     <>
       <PortadaInterior titulo={titulo} texto={texto} />

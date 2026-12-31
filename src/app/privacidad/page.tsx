@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { DocumentoLegal, type Apartado } from "@/components/legal/DocumentoLegal";
+import { metadatos } from "@/lib/metadatos";
 import { SITE, VIGENCIA } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Política de privacidad",
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = metadatos({
+  titulo: "Política de privacidad",
+  descripcion:
+    "Qué datos recibe RED AI a través de este sitio, para qué se usan y quiénes participan.",
+  ruta: "/privacidad",
+});
 
 const APARTADOS: Apartado[] = [
   {
